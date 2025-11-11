@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    button { margin: 5px; padding: 10px 20px; font-size: 16px; }
+    #result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors</h1>
+  <p>Choose your move:</p>
+  <button onclick="play('Rock')">Rock</button>
+  <button onclick="play('Paper')">Paper</button>
+  <button onclick="play('Scissors')">Scissors</button>
+
+  <p id="result"></p>
+
+  <script>
+    function play(userChoice) {
+      const choices = ['Rock', 'Paper', 'Scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let outcome = '';
+
+      if (userChoice === computerChoice) {
+        outcome = "It's a tie!";
+      } else if (
+        (userChoice === 'Rock' && computerChoice === 'Scissors') ||
+        (userChoice === 'Paper' && computerChoice === 'Rock') ||
+        (userChoice === 'Scissors' && computerChoice === 'Paper')
+      ) {
+        outcome = "You win!";
+      } else {
+        outcome = "You lose!";
+      }
+
+      document.getElementById('result').innerHTML =
+        You chose <b>${userChoice}</b>. Computer chose <b>${computerChoice}</b>. <br>${outcome};
+    }
+  </script>
+</body>
+</html>
